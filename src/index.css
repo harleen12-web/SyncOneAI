@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Galaxy Theme - ParkShare */
+    --background: 264 85% 4%;
+    --foreground: 0 0% 100%;
+
+    --card: 264 85% 4%;
+    --card-foreground: 0 0% 100%;
+
+    --popover: 264 85% 4%;
+    --popover-foreground: 0 0% 100%;
+
+    --primary: 271 76% 53%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 263 67% 28%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 264 15% 15%;
+    --muted-foreground: 0 0% 75%;
+
+    --accent: 270 50% 70%;
+    --accent-foreground: 264 85% 4%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 142 76% 56%;
+    --warning: 45 93% 65%;
+
+    --border: 264 20% 20%;
+    --input: 264 20% 20%;
+    --ring: 271 76% 53%;
+
+    --radius: 1rem;
+
+    /* Glassmorphic effects */
+    --glass-bg: rgba(255, 255, 255, 0.08);
+    --glass-border: rgba(255, 255, 255, 0.1);
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(271, 76%, 53%), hsl(263, 67%, 28%));
+    --gradient-glow: 0 0 12px rgba(138, 43, 226, 0.4);
+    
+    --sidebar-background: 264 85% 4%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 271 76% 53%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 264 20% 20%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 264 20% 20%;
+    --sidebar-ring: 271 76% 53%;
+  }
+}
+
+/* Starfield animation */
+@keyframes twinkle {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 12px rgba(138, 43, 226, 0.4); }
+  50% { box-shadow: 0 0 24px rgba(138, 43, 226, 0.8); }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-['Poppins',sans-serif] overflow-x-hidden;
+  }
+
+  /* Glassmorphic card style */
+  .glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius);
+  }
+
+  /* Glow effect utility */
+  .glow {
+    box-shadow: var(--gradient-glow);
+  }
+
+  /* Button hover glow */
+  .btn-glow:hover {
+    animation: glow-pulse 2s infinite;
+  }
+}
